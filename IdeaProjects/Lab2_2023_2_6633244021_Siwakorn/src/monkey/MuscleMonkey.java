@@ -11,11 +11,13 @@ public class MuscleMonkey extends BaseMonkey {
     @Override
     public void attack(BaseMonkey m) {
         super.attack(m);
-        super.attack(m); // Attack the given monkey 2 times
+        super.attack(m);
     }
 
     public void buff() {
         setAtk(getAtk() + POWER_UP);
         setDef(getDef() + POWER_UP);
     }
+
+
 }

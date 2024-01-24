@@ -13,10 +13,10 @@ public class BaseMonkey {
     }
 
     public BaseMonkey(int maxHp, int atk, int def) {
-        this.maxHp = Math.max(0, maxHp);
-        this.hp = Math.max(0, Math.min(maxHp, maxHp));
-        this.atk = Math.max(0, atk);
-        this.def = Math.max(0, def);
+        setMaxHp(maxHp);
+        setAtk(atk);
+        setHp(maxHp);
+        setDef(def);
     }
 
     public void attack(BaseMonkey m) {
@@ -27,8 +27,9 @@ public class BaseMonkey {
     public String getType() {
         return getClass().getSimpleName();
     }
+
     public String toString() {
-        return String.format("%s hp=%d atk=%d def=%d", getClass().getSimpleName(), hp, atk, def);
+        return getType() + " hp=" + hp + " atk=" + atk + " def=" + def;
     }
 
 
@@ -46,7 +47,7 @@ public class BaseMonkey {
     }
 
     public void setHp(int hp) {
-        this.hp = Math.max(0, Math.min(hp, maxHp));
+        this.hp = Math.max(0, hp);
     }
 
     public int getAtk() {

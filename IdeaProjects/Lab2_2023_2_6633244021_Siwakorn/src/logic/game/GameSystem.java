@@ -38,7 +38,7 @@ public class GameSystem {
 
     public void addApe() {
         for (int i = 0; i < 3; i++) {
-            BaseMonkey ape = new BaseMonkey(200, 30, 10);
+            BaseMonkey ape = new Ape(200, 30, 10);
             apeContainer.add(ape);
         }
     }

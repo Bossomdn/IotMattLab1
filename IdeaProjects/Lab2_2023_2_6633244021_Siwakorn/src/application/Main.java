@@ -178,7 +178,7 @@ public class Main {
         ArrayList<BaseMonkey> apeContainer = gs.getApeContainer();
         for (int i = 0; i < apeContainer.size(); i++)
             System.out.println("<" + i + ">" + apeContainer.get(i));
-        System.out.println("======================================================================");
+        System.out.println("================================================0======================");
         int choice = inputCheck(0, apeContainer.size() - 1);
         BaseMonkey ape = apeContainer.get(choice);
         int beforeAttack = ape.getHp();

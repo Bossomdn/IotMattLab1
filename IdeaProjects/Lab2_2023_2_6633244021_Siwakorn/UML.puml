@@ -2,15 +2,18 @@
 class monkey.UgabugagaMonkey {
 - int DEBUFF
 - int HEAL
++ <<Create>> UgabugagaMonkey(int,int,int)
 + void attack(BaseMonkey)
 + void heal(BaseMonkey)
 }
 class monkey.MuscleMonkey {
 - int POWER_UP
++ <<Create>> MuscleMonkey(int,int,int)
 + void attack(BaseMonkey)
 + void buff()
 }
 class monkey.MommyMonkey {
++ <<Create>> MommyMonkey(int,int,int)
 + void attack(BaseMonkey)
 + void birth()
 }
@@ -19,6 +22,8 @@ class monkey.BaseMonkey {
 - int hp
 - int atk
 - int def
++ <<Create>> BaseMonkey()
++ <<Create>> BaseMonkey(int,int,int)
 + void attack(BaseMonkey)
 + String getType()
 + String toString()
@@ -32,6 +37,7 @@ class monkey.BaseMonkey {
 + void setDef(int)
 }
 class monkey.Ape {
++ <<Create>> Ape(int,int,int)
 + void attack(BaseMonkey)
 + void attackAOE()
 }
@@ -42,6 +48,7 @@ class logic.game.GameSystem {
 - int sp
 - boolean gameEnd
 - {static} GameSystem instance
++ <<Create>> GameSystem()
 + {static} GameSystem getInstance()
 + void addMonkey()
 + void addApe()

@@ -1,6 +1,7 @@
 package monkey;
 
 import logic.game.GameSystem;
+
 import java.util.ArrayList;
 
 public class Ape extends BaseMonkey {
@@ -9,16 +10,16 @@ public class Ape extends BaseMonkey {
         super(maxHp, atk, def);
     }
 
+    @Override
     public void attack(BaseMonkey m) {
-        super.attack(m);
+        int damage = Math.max(0, this.getAtk() - m.getDef());
+        m.setHp(m.getHp() - damage);
     }
 
     public void attackAOE() {
-        ArrayList<BaseMonkey> monkeyContainer = GameSystem.getInstance().getMonkeyContainer();
-        for (BaseMonkey monkey : monkeyContainer) {
-            if (monkey != this) {
-                attack(monkey);
-            }
+        ArrayList<BaseMonkey> monkeys = GameSystem.getInstance().getMonkeyContainer();
+        for (BaseMonkey m : monkeys) {
+            this.attack(m);
         }
     }
 }

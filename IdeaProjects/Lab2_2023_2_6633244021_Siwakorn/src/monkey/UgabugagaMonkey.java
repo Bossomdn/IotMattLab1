@@ -9,6 +9,7 @@ public class UgabugagaMonkey extends BaseMonkey {
         super(maxHp, atk, def);
     }
 
+
     public void attack(BaseMonkey m) {
         super.attack(m);
         m.setAtk(Math.max(0, m.getAtk() - DEBUFF));
